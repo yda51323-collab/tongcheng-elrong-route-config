@@ -1,0 +1,40 @@
+tenant: 同程艺龙
+configUnit: tc-vacation-gw
+release: 5.2.7
+gateway:
+  primary: gw-vacation.tc-inner.corp
+  standby: gw-vacation-bj.tc-inner.corp
+  port: 8443
+
+routes:
+  - path: /vacation/group-tour
+    upstream: tour-svc-01.tc-inner.corp:9101
+    timeout_ms: 1200
+    retry: 1
+  - path: /vacation/ticket
+    upstream: ticket-svc-03.tc-inner.corp:9102
+    timeout_ms: 800
+    retry: 2
+  - path: /vacation/package
+    upstream: pkg-svc-02.tc-inner.corp:9103
+    timeout_ms: 1600
+    retry: 0
+
+network:
+  cidr:
+    - 203.0.113.0/25
+    - 198.51.100.128/25
+  egressNat: 192.0.2.77
+  dns:
+    - 192.0.2.53
+    - 192.0.2.54
+
+cache:
+  redis: redis-vacation.tc-inner.corp:6379
+  auth: int_3f82a1d64c95e70b28d1f4a63c90b852
+
+accounting:
+  owner: 张伟
+  phone: 13856286288
+  idNo: 320102199003121234
+  settleCard: 6222021234567890
